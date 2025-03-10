@@ -20,6 +20,9 @@ struct QuotesTabView: View {
             Tab("Autor:innen", systemImage: "person.crop.artframe", value: "Autor:innen") {
                 
             }
+            Tab("Inspiration", systemImage: "wand.and.stars", value: "Inspiration"){
+                InspirationView()
+            }
         }
     }
 }
