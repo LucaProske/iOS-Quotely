@@ -31,6 +31,11 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
+		CAC99E792D8069E3004A4D1E /* SubViews */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SubViews;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -71,6 +76,7 @@
 		4EBFFE812CC243D600474B90 /* Quotely */ = {
 			isa = PBXGroup;
 			children = (
+				CAC99E792D8069E3004A4D1E /* SubViews */,
 				CAC99E762D805E6D004A4D1E /* Models */,
 				CAA1727E2D7EF83A00C31377 /* Views */,
 				4EBFFE982CC24CA700474B90 /* Info.plist */,
@@ -99,6 +105,7 @@
 			fileSystemSynchronizedGroups = (
 				CAA1727E2D7EF83A00C31377 /* Views */,
 				CAC99E762D805E6D004A4D1E /* Models */,
+				CAC99E792D8069E3004A4D1E /* SubViews */,
 			);
 			name = Quotely;
 			packageProductDependencies = (

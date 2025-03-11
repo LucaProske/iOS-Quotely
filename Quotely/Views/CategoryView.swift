@@ -14,19 +14,28 @@ struct CategoryView: View {
         "love"
     ]
     var body: some View {
-        Grid{
-            GridRow {
-                ForEach(categorys, id: \.self) { category in
-                    Text(category)
-                        .padding()
-                        .frame(width: 100, height: 100)
-                        .background(.gray)
-                        .clipShape(.buttonBorder)
-                        .font(.headline)
+        NavigationStack {
+            Grid{
+                GridRow {
+                    ForEach(categorys, id: \.self) { category in
+                        NavigationLink(value: category) {
+                            Text(category)
+                                .tint(.white)
+                                .padding()
+                                .frame(width: 100, height: 100)
+                                .background(.cyan)
+                                .clipShape(.buttonBorder)
+                                .font(.headline)
+                        }
+                    }
                 }
+                .padding()
+                Spacer()
             }
-            .padding()
-            Spacer()
+            .navigationTitle("Kategorien")
+            .navigationDestination(for: String.self) { category in
+                CategoryDetailView(categorys: category)
+            }
         }
     }
 }

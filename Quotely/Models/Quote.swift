@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Quote: Codable, Identifiable {
+struct Quote: Codable, Identifiable, Hashable {
     var id: String
     var text: String
     var author: String
