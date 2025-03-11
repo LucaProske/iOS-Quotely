@@ -10,7 +10,8 @@ import SwiftUI
 struct CategoryView: View {
     let categorys = [
         "motivation",
-        "life"
+        "life",
+        "love"
     ]
     var body: some View {
         Grid{
@@ -24,6 +25,8 @@ struct CategoryView: View {
                         .font(.headline)
                 }
             }
+            .padding()
+            Spacer()
         }
     }
 }
