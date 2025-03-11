@@ -7,10 +7,10 @@
 
 import Foundation
 
-struct Quote: Codable {
-    let id: String
-    let text: String
-    let author: String
-    let category: String
-    let language: String
+struct Quote: Codable, Identifiable {
+    var id: String
+    var text: String
+    var author: String
+    var category: String
+    var language: String
 }
