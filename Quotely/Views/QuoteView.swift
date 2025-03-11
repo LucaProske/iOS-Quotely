@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct QuoteView: View {
-   @State private var quotes: [Quote] = [
+    @State private var quotes: [Quote] = [
         Quote(id: UUID().uuidString, text: "Der beste Weg, die Zukunft vorauszusagen, ist, sie zu gestalten.", author: "Alan Kay", category: "future", language: "de"),
         Quote(id: UUID().uuidString, text: "Erfolg ist nicht endgültig, Misserfolg ist nicht fatal: Was zählt, ist der Mut, weiterzumachen.", author: "Winston Churchill", category: "success", language: "de"),
         Quote(id: UUID().uuidString, text: "Liebe ist nicht das, was man erwartet zu bekommen, sondern das, was man bereit ist zu geben.", author: "Katharine Hepburn", category: "love", language: "de"),
@@ -30,28 +30,39 @@ struct QuoteView: View {
         Quote(id: UUID().uuidString, text: "Happiness is not something readymade. It comes from your own actions.", author: "Dalai Lama", category: "happiness", language: "en"),
         Quote(id: UUID().uuidString, text: "Courage is going from failure to failure without losing enthusiasm.", author: "Winston Churchill", category: "courage", language: "en")
     ]
+    @State private var currentQuote: Quote?
     var body: some View {
         VStack {
             Spacer()
             Image(systemName: "quote.bubble.fill")
                 .resizable()
                 .frame(width: 50, height: 50)
-                .foregroundStyle(.blue)
-//            Text("\(quotes.text)")
-                .font(.title)
-                .fontWeight(.semibold)
-                .multilineTextAlignment(.center)
-                .padding()
-                .foregroundColor(.primary)
-//            Text("- \(quotes.author)")
-                .font(.headline)
-                .foregroundColor(.secondary)
-                .padding(.top, 8)
+                .foregroundStyle(.gray)
+            if let quote = currentQuote {
+                Text(quote.text)
+                    .font(.title)
+                    .fontWeight(.semibold)
+                    .multilineTextAlignment(.center)
+                    .padding()
+                    .foregroundColor(.primary)
+                Text("- \(quote.author)")
+                    .font(.headline)
+                    .foregroundColor(.secondary)
+                    .padding(.top, 8)
+            } else {
+                Text("Zitate werden geladen...")
+            }
             Spacer()
         }
         .padding()
         .background(Color(.systemGray6))
         .edgesIgnoringSafeArea(.all)
+        .onAppear{
+            selectRandomQuote()
+        }
+    }
+    private func selectRandomQuote() {
+        self.currentQuote = quotes.randomElement()
     }
 }
 #Preview {
