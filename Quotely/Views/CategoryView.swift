@@ -11,35 +11,47 @@ struct CategoryView: View {
     let categorys = [
         "motivation",
         "life",
-        "love"
+        "love",
+        "wisdom",
+        "success",
+        "happiness",
+        "courage",
+        "friendship",
+        "education",
+        "future"
+    ]
+    let columns: [GridItem] = [
+        GridItem(.flexible()),
+        GridItem(.flexible())
     ]
     var body: some View {
         NavigationStack {
-            Grid{
-                GridRow {
+            ScrollView {
+                LazyVGrid(columns: columns, spacing: 20){
                     ForEach(categorys, id: \.self) { category in
                         NavigationLink(value: category) {
-                            Text(category)
-                                .tint(.white)
-                                .padding()
-                                .frame(width: 100, height: 100)
-                                .background(.cyan)
-                                .clipShape(.buttonBorder)
-                                .font(.headline)
+                            VStack {
+                                Text(category)
+                                    .padding()
+                                    .tint(.white)
+                                    .frame(maxWidth: .infinity)
+                                    .background(.cyan)
+                                    .clipShape(.buttonBorder)
+                                    .font(.headline)
+                                    .cornerRadius(10)
+                            }
                         }
                     }
+                    .padding()
                 }
-                .padding()
-                Spacer()
-            }
-            .navigationTitle("Kategorien")
-            .navigationDestination(for: String.self) { category in
-                CategoryDetailView(categorys: category)
+                .navigationTitle("Kategorien")
+                .navigationDestination(for: String.self) { category in
+                    CategoryDetailView(categorys: category)
+                }
             }
         }
     }
 }
-
 
 #Preview {
     CategoryView()
