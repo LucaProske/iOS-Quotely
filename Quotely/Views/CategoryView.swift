@@ -8,18 +8,8 @@
 import SwiftUI
 
 struct CategoryView: View {
-    let categorys = [
-        "motivation",
-        "life",
-        "love",
-        "wisdom",
-        "success",
-        "happiness",
-        "courage",
-        "friendship",
-        "education",
-        "future"
-    ]
+    @State private  var categories: [String] = []
+    @State private var selectedCategory: Quote?
     let columns: [GridItem] = [
         GridItem(.flexible()),
         GridItem(.flexible())
@@ -28,7 +18,7 @@ struct CategoryView: View {
         NavigationStack {
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 20){
-                    ForEach(categorys, id: \.self) { category in
+                    ForEach(categories, id: \.self) { category in
                         NavigationLink(value: category) {
                             VStack {
                                 Text(category)
@@ -50,6 +40,15 @@ struct CategoryView: View {
                 }
             }
         }
+    }
+    private func getCategoriesFromAPI() async throws -> Quote? {
+        let urlString = "https://api.syntax-institut.de/categories"
+        guard let url = URL(string: urlString) else {
+            throw HTTPError.invalidURL
+        }
+        let (data, _) = try await URLSession.shared.data(from: url)
+        let decoder = try JSONDecoder().decode([Quote].self, from: data)
+        return decoder.first
     }
 }
 
