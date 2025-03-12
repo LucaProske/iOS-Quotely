@@ -60,9 +60,32 @@ struct QuoteView: View {
         .onAppear{
             selectRandomQuote()
         }
+        .onAppear{
+            fetchQuote()
+        }
     }
     private func selectRandomQuote() {
         self.currentQuote = quotes.randomElement()
+    }
+    private func getQuoteFromAPI() async throws -> Quote? {
+        let urlString = "https://api.syntax-institut.de/quotes"
+        guard let url = URL(string: urlString) else {
+            throw HTTPError.invalidURL
+        }
+        let (data, _) = try await URLSession.shared.data(from: url)
+        let decoder = try JSONDecoder().decode([Quote].self, from: data)
+        return decoder.first
+    }
+    private func fetchQuote() {
+        Task {
+            do {
+                let quote = try await getQuoteFromAPI()
+            } catch let error as HTTPError {
+                print(error.message)
+            } catch {
+                print(error)
+            }
+        }
     }
 }
 #Preview {

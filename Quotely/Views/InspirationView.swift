@@ -21,7 +21,7 @@ struct InspirationView: View {
                     ForEach(images, id: \.self) { imageName in
                         Image(imageName)
                             .resizable()
-                            .scaledToFit()
+                            .scaledToFill()
                             .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
                             .clipped()
                     }
