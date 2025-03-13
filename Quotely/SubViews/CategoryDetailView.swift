@@ -8,21 +8,49 @@
 import SwiftUI
 
 struct CategoryDetailView: View {
-    let categorys: String
+    let category: String
+    @State private var quotes: [Quote] = []
+    
     var body: some View {
         List {
-            VStack(alignment: .leading) {
-                Text("Hier wird das Zitat stehen.")
-                    .font(.headline)
-                Text("- Author")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+            LazyVStack {
+                ForEach(quotes) { quote in
+                    VStack(alignment: .leading) {
+                        Text(quote.text)
+                            .font(.body)
+                            .padding(.bottom, 5)
+                        Text("- \(quote.author)")
+                            .font(.caption)
+                            .foregroundColor(.gray)
+                    }
+                    .padding()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color(.systemGray6))
+                    .cornerRadius(10)
+                    .padding(.horizontal)
+                }
             }
         }
-        .navigationTitle(categorys.capitalized)
+        .navigationTitle(category)
+        .onAppear {
+            Task {
+                try await loadQuotes(category: category)
+            }
+        }
+    }
+    func loadQuotes(category: String) async throws {
+        guard let url = URL(string: "https://api.syntax-institut.de/quotes?limit=30&category=\(category)&languag=EN") else {
+            throw HTTPError.invalidURL
+        }
+        do {
+            let (data, _) = try await URLSession.shared.data(from: url)
+            quotes = try JSONDecoder().decode([Quote].self, from: data)
+        } catch {
+            throw HTTPError.fetchFailed
+        }
     }
 }
 
 #Preview {
-    CategoryDetailView(categorys: "motivation")
+    CategoryDetailView(category: "motivation")
 }

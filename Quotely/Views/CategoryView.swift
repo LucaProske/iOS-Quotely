@@ -10,6 +10,7 @@ import SwiftUI
 struct CategoryView: View {
     @State private  var categories: [String] = []
     @State private var selectedCategory: Quote?
+
     let columns: [GridItem] = [
         GridItem(.flexible()),
         GridItem(.flexible())
@@ -36,20 +37,27 @@ struct CategoryView: View {
                 }
                 .navigationTitle("Kategorien")
                 .navigationDestination(for: String.self) { category in
-                    CategoryDetailView(categorys: category)
+                    CategoryDetailView(category: category)
+                }
+                .onAppear {
+                    Task {
+                        try await loadCategories()
+                    }
                 }
             }
         }
     }
-    private func getCategoriesFromAPI() async throws -> Quote? {
-        let urlString = "https://api.syntax-institut.de/categories"
-        guard let url = URL(string: urlString) else {
-            throw HTTPError.invalidURL
+    func loadCategories() async throws  {
+            guard let url = URL(string: "https://api.syntax-institut.de/categories") else {
+                throw HTTPError.invalidURL
+            }
+            do {
+                       let (data, _) = try await URLSession.shared.data(from: url)
+                       categories = try JSONDecoder().decode([String].self, from: data)
+                   } catch {
+                       throw HTTPError.fetchFailed
+                   }
         }
-        let (data, _) = try await URLSession.shared.data(from: url)
-        let decoder = try JSONDecoder().decode([Quote].self, from: data)
-        return decoder.first
-    }
 }
 
 #Preview {

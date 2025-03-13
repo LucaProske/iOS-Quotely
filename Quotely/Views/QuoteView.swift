@@ -47,9 +47,7 @@ struct QuoteView: View {
             }
             Spacer()
             Button {
-                Task {
-                    await  fetchQuote()
-                }
+                      fetchQuote()
             } label: {
                 HStack {
                     Image(systemName: "arrow.clockwise")
@@ -67,10 +65,8 @@ struct QuoteView: View {
         .padding()
         .background(Color(.systemGray6))
         .edgesIgnoringSafeArea(.all)
-        .onAppear {
-            Task {
-                await fetchQuote()
-            }
+        .task {
+            fetchQuote()
         }
     }
     private func getQuoteFromAPI() async throws -> Quote? {
@@ -82,7 +78,7 @@ struct QuoteView: View {
         let decoder = try JSONDecoder().decode([Quote].self, from: data)
         return decoder.first
     }
-    private func fetchQuote() async {
+    private func fetchQuote() {
         Task {
             do {
                 currentQuote = try await getQuoteFromAPI()
