@@ -52,5 +52,5 @@ struct CategoryDetailView: View {
 }
 
 #Preview {
-    CategoryDetailView(category: "motivation")
+    CategoryDetailView(category: "")
 }

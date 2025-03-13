@@ -9,8 +9,7 @@ import SwiftUI
 
 struct CategoryView: View {
     @State private  var categories: [String] = []
-    @State private var selectedCategory: Quote?
-
+    
     let columns: [GridItem] = [
         GridItem(.flexible()),
         GridItem(.flexible())
@@ -48,16 +47,16 @@ struct CategoryView: View {
         }
     }
     func loadCategories() async throws  {
-            guard let url = URL(string: "https://api.syntax-institut.de/categories") else {
-                throw HTTPError.invalidURL
-            }
-            do {
-                       let (data, _) = try await URLSession.shared.data(from: url)
-                       categories = try JSONDecoder().decode([String].self, from: data)
-                   } catch {
-                       throw HTTPError.fetchFailed
-                   }
+        guard let url = URL(string: "https://api.syntax-institut.de/categories") else {
+            throw HTTPError.invalidURL
         }
+        do {
+            let (data, _) = try await URLSession.shared.data(from: url)
+            categories = try JSONDecoder().decode([String].self, from: data)
+        } catch {
+            throw HTTPError.fetchFailed
+        }
+    }
 }
 
 #Preview {

@@ -19,35 +19,35 @@ struct QuoteView: View {
                 .foregroundStyle(.green)
             if let quote = currentQuote {
                 VStack(alignment: .leading) {
-                        Text(quote.text)
-                            .font(.title2)
-                            .fontWeight(.medium)
-                            .multilineTextAlignment(.leading)
-                            .padding(.bottom, 12)
-                            .foregroundColor(.primary)
-
-                        HStack {
-                            Spacer()
-                            Text("- \(quote.author)")
-                                .font(.subheadline)
-                                .foregroundColor(.secondary)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 5)
-                                .background(Color(.systemGray5))
-                                .cornerRadius(8)
-                        }
+                    Text(quote.text)
+                        .font(.title2)
+                        .fontWeight(.medium)
+                        .multilineTextAlignment(.leading)
+                        .padding(.bottom, 12)
+                        .foregroundColor(.primary)
+                    
+                    HStack {
+                        Spacer()
+                        Text("- \(quote.author)")
+                            .font(.subheadline)
+                            .foregroundColor(.secondary)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 5)
+                            .background(Color(.systemGray5))
+                            .cornerRadius(8)
                     }
-                    .padding()
-                    .background(Color(red: 245/255, green: 245/255, blue: 220/255))
-                    .cornerRadius(12)
-                    .shadow(color: Color.black.opacity(0.1), radius: 8, x: 0, y: 4)
-                    .padding(.horizontal)
+                }
+                .padding()
+                .background(Color(red: 245/255, green: 245/255, blue: 220/255))
+                .cornerRadius(12)
+                .shadow(color: Color.black.opacity(0.1), radius: 8, x: 0, y: 4)
+                .padding(.horizontal)
             } else {
                 Text("Zitate werden geladen...")
             }
             Spacer()
             Button {
-                      fetchQuote()
+                fetchQuote()
             } label: {
                 HStack {
                     Image(systemName: "arrow.clockwise")
