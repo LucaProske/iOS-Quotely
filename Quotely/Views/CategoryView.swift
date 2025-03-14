@@ -9,13 +9,18 @@ import SwiftUI
 
 struct CategoryView: View {
     @State private  var categories: [String] = []
+    @State private var backgroundColor: Color = .cyan
     
+    @Environment(\.self) private var environment
     let columns: [GridItem] = [
         GridItem(.flexible()),
         GridItem(.flexible())
     ]
     var body: some View {
         NavigationStack {
+            ColorPicker("Farbe auswählen", selection: $backgroundColor)
+                .padding()
+                
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 20){
                     ForEach(categories, id: \.self) { category in
@@ -25,7 +30,7 @@ struct CategoryView: View {
                                     .padding()
                                     .tint(.white)
                                     .frame(maxWidth: .infinity)
-                                    .background(.cyan)
+                                    .background(backgroundColor)
                                     .clipShape(.buttonBorder)
                                     .font(.headline)
                                     .cornerRadius(10)

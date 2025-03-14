@@ -19,6 +19,7 @@ struct AuthorListView: View {
                     }
                 }
             }
+            .navigationTitle("Autor:innen")
             .navigationDestination(for: Author.self){
                 author in AuthorDetailView(author: author)
             }
